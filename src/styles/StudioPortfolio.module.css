@@ -109,6 +109,7 @@
 .projectSubhead { margin: 0 0 14px; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: start; }
 .projectSubhead span { color: var(--accent); font-family: ui-monospace, monospace; font-size: .58rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .projectSubhead p { max-width: 720px; margin: 0; color: #818b9c; font-size: .78rem; line-height: 1.65; }
+.infrastructureGrid .projectWrap { grid-column: 1 / -1; }
 .agentGrid .projectFeatured, .operatorGrid .projectFeatured, .utilityGrid .projectFeatured { grid-column: auto; }
 .leadGrid .projectFeatured { grid-column: auto; }
 .projectWrap { min-width: 0; will-change: transform; }
@@ -132,6 +133,8 @@
 .projectMedia[data-fit='board'] img { object-fit: contain; padding: 0; background: #11100c; }
 .projectMedia[data-fit='screenshot'] { background: #0d1220; }
 .projectMedia[data-fit='screenshot'] img { object-fit: contain; background: #0d1220; }
+.projectMedia[data-fit='brand'] { background: #f4f6fb; }
+.projectMedia[data-fit='brand'] img { object-fit: contain; padding: clamp(36px, 6vw, 74px); }
 .projectMedia[data-fit='phone'] { min-height: 360px; background: radial-gradient(circle at 50% 10%, rgba(76, 224, 139, .16), transparent 42%), #07090e; }
 .projectMedia[data-fit='phone'] img { object-fit: contain; padding: 18px 0 0; object-position: top center; filter: drop-shadow(0 24px 50px rgba(0,0,0,.45)); }
 .projectCard:hover .projectMedia { border-color: rgba(255,255,255,.16); box-shadow: 0 20px 48px rgba(0,0,0,.28); }
@@ -220,6 +223,9 @@
 .timeline small { color: #596271; font-family: ui-monospace, monospace; font-size: .58rem; }
 .timeline h3 { margin: 11px 0 5px; font-size: 1.3rem; font-weight: 600; letter-spacing: -.025em; }
 .timeline strong { color: #a7afbc; font-size: .72rem; font-weight: 500; }
+.experienceCompany { margin-top: 2px; display: flex; align-items: center; gap: 10px; }
+.experienceCompany > span { position: relative; width: 104px; height: 32px; padding: 5px 8px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-radius: 7px; background: #f7f8fb; }
+.experienceCompany > span img { object-fit: contain; padding: 5px 8px; }
 .timeline p { max-width: 670px; margin: 14px 0 0; color: #7f8898; font-size: .8rem; line-height: 1.65; }
 .experienceTags { margin-top: 15px; display: flex; gap: 6px; flex-wrap: wrap; }
 .experienceTags :global([data-slot='badge']) { color: #8e97a5; font-size: .58rem; }

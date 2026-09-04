@@ -7,6 +7,12 @@ import { ArrowUpRight } from '@/components/editorial/icons'
 import styles from '@/styles/CaseStudy.module.css'
 
 const engineeringDepth = {
+  'skypilot-riselab': [
+    'In merged PR #10286, introduced a centralized URL-password redaction helper at the human-readable CLI boundary so functional credentials remain available internally while terminals, logs, screenshots, and agent transcripts receive a safe endpoint.',
+    'Applied the helper to both SkyPilot API-server URL display paths and added unit coverage for standard credentials, IPv6 hosts, paths and query strings, malformed input, and URLs without passwords. The final patch changed three files with 104 additions and four deletions.',
+    'Iterated through automated and maintainer review, addressed follow-up correctness concerns, and landed the contribution upstream rather than leaving it in a fork or portfolio-only demo.',
+    'Kept the contribution boundary narrow and auditable: secrets are redacted only where the URL becomes human-readable, while the authenticated value remains available to the code paths that still require it.',
+  ],
   primitivebench: [
     'Structured the harness around dataset → task → adapter → scorer → result schema so data, vendor integrations, metrics, and reporting stay isolated and reproducible.',
     'Designed for statistical honesty: per-slice scoring, Wilson/bootstrap confidence intervals, McNemar-style separability checks, and tie bands instead of fake global winners.',
@@ -106,20 +112,54 @@ export default function CaseStudy({ project }) {
             <Image src={project.media} alt={project.mediaAlt} fill sizes="(max-width: 900px) 100vw, 88vw" priority />
           </div>
           <div>
-            <span>Proof artifact</span>
+            <span>{project.mediaKicker || 'Proof artifact'}</span>
             <strong>{project.mediaLabel}</strong>
             <p>{project.role}</p>
           </div>
         </section>
         {project.gallery?.length ? (
           <section className={styles.gallery}>
-            <div className={styles.galleryHeader}><span>More evidence</span><h2>Additional artifacts</h2></div>
+            <div className={styles.galleryHeader}><span>{project.galleryLabel || 'More evidence'}</span><h2>{project.galleryTitle || 'Additional artifacts'}</h2></div>
             <div className={styles.galleryGrid}>
               {project.gallery.map((item) => (
                 <figure key={item.src} data-fit={item.fit || 'cover'}>
                   <Image src={item.src} alt={item.alt} fill sizes="(max-width: 900px) 100vw, 48vw" />
                   <figcaption>{item.label}</figcaption>
                 </figure>
+              ))}
+            </div>
+          </section>
+        ) : null}
+        {project.workstreams ? (
+          <section className={styles.workstreams}>
+            <div className={styles.workstreamsLead}>
+              <span>How to read this case study</span>
+              <h2>{project.workstreams.title}</h2>
+              <p>{project.workstreams.intro}</p>
+            </div>
+            <div className={styles.workstreamsGrid}>
+              {project.workstreams.items.map((item) => (
+                <article key={item.number}>
+                  <div><span>{item.number}</span><small>{item.status}</small></div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
+        {project.evidenceTemplates?.length ? (
+          <section className={styles.proofQueue}>
+            <div className={styles.galleryHeader}><span>{project.evidenceLabel || 'Evidence queue'}</span><h2>{project.evidenceTitle || 'Verification slots'}</h2></div>
+            <div className={styles.proofQueueGrid}>
+              {project.evidenceTemplates.map((item, index) => (
+                <motion.article data-kind={item.kind || 'pending'} key={item.title} initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .35 }} transition={{ duration: .5, delay: index * .08 }}>
+                  <div><span>0{index + 1} · {item.label}</span><small>{item.status}</small></div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  {item.meta?.length ? <ul>{item.meta.map((detail) => <li key={detail}>{detail}</li>)}</ul> : null}
+                  {item.href ? <a href={item.href} target="_blank" rel="noreferrer">{item.linkLabel || 'Open evidence'} <ArrowUpRight /></a> : null}
+                </motion.article>
               ))}
             </div>
           </section>
@@ -145,8 +185,43 @@ export default function CaseStudy({ project }) {
             </ol>
           </section>
         ) : null}
+        {project.research ? (
+          <section className={styles.research}>
+            <div className={styles.researchLead}>
+              <p>Separate research workstream</p>
+              <span>{project.research.status}</span>
+              <h2>{project.research.title}</h2>
+              <h3>{project.research.subtitle}</h3>
+              <div>{project.research.summary}</div>
+            </div>
+            <div className={styles.researchMetrics}>
+              {project.research.metrics.map((metric, index) => (
+                <motion.article key={metric.label} initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .4 }} transition={{ duration: .45, delay: index * .06 }}>
+                  <strong>{metric.value}</strong><span>{metric.label}</span>
+                </motion.article>
+              ))}
+            </div>
+            {project.research.visuals?.length ? (
+              <div className={styles.researchVisuals}>
+                {project.research.visuals.map((visual) => (
+                  <figure key={visual.src}><Image src={visual.src} alt={visual.alt} fill sizes="(max-width: 900px) 100vw, 48vw" /><figcaption>{visual.label}</figcaption></figure>
+                ))}
+              </div>
+            ) : null}
+            <div className={styles.researchColumns}>
+              {[
+                ['01', 'Method', project.research.methodology],
+                ['02', 'Preliminary findings', project.research.findings],
+                ['03', 'Potential SkyPilot integration', project.research.integration],
+              ].map(([number, title, items]) => (
+                <article key={title}><span>{number}</span><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article>
+              ))}
+            </div>
+            <aside className={styles.researchCaveat}><strong>Current evidence boundary</strong><p>{project.research.limitations}</p></aside>
+          </section>
+        ) : null}
         <section className={styles.architecture}>
-          <span>System architecture</span>
+          <span>{project.architectureLabel || 'System architecture'}</span>
           <div>{project.architecture.map((node, index) => <motion.div key={node} initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .4 }} transition={{ duration: .42, delay: index * .07 }}><small>0{index + 1}</small><strong>{node}</strong>{index < project.architecture.length - 1 ? <i>→</i> : null}</motion.div>)}</div>
         </section>
       </main>

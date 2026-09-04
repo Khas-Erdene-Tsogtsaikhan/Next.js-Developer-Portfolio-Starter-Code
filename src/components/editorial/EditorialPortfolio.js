@@ -1,4 +1,5 @@
 import Head from 'next/head'
+import Image from 'next/image'
 import Link from 'next/link'
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { resumePortfolio as data } from '@/data/resumePortfolio'
@@ -17,25 +18,30 @@ import Magnetic from '@/components/ai/Magnetic'
 import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail } from './icons'
 
 const metrics = [
-  { value: 2500, suffix: '+', label: 'NutrioMN users', signal: 'Production adoption' },
-  { value: 5, prefix: '$', suffix: 'K', label: 'PrimitiveBench MRR', signal: 'Enterprise revenue' },
-  { value: 100, suffix: '+', label: 'GitHub stars', signal: 'Open-source pull' },
-  { value: 40000, suffix: '+', label: 'students reached', signal: 'CourseLynx footprint' },
+  { value: 1, label: 'SkyPilot PR', signal: 'Merged upstream · 5 active' },
+  { value: 50000, suffix: '+', label: 'NutrioMN users', signal: 'Production adoption' },
+  { value: 2, prefix: '#', label: 'App Store ranking', signal: 'Mongolia App Store' },
+  { value: 100, suffix: '+', label: 'PrimitiveBench stars', signal: 'Open-source pull' },
 ]
 
-const focus = ['Agent evaluation', 'LLMOps', 'RAG + tool calling', 'Structured outputs', 'Multimodal AI', 'CI/CD eval gates', 'Production systems']
+const focus = ['Distributed AI infrastructure', 'Multi-cloud orchestration', 'Agent evaluation', 'LLMOps', 'Kubernetes', 'Backend systems', 'Multimodal AI']
 
 // Curated stat trios for the featured blocks (grounded in verified data).
 const featuredStats = {
+  'skypilot-riselab': [
+    { b: '1', s: 'PR merged upstream' },
+    { b: '5', s: 'PRs active / in review' },
+    { b: '14M+', s: 'platform downloads' },
+  ],
   primitivebench: [
     { b: '100+', s: 'GitHub stars' },
     { b: '$5K', s: 'MRR' },
     { b: 'CalCompute', s: 'Benchmark partner' },
   ],
   nutriomn: [
-    { b: '2,500+', s: 'Users' },
-    { b: '400', s: 'Labeled images' },
-    { b: 'Angel', s: 'Funded grant' },
+    { b: '#2', s: 'App Store Mongolia' },
+    { b: '50K+', s: 'Users' },
+    { b: '$20K+', s: 'MRR' },
   ],
 }
 
@@ -49,7 +55,7 @@ export default function EditorialPortfolio() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.2 })
   const tickerX = useTransform(scrollYProgress, [0, 1], ['0%', '-14%'])
 
-  const featured = ['primitivebench', 'nutriomn']
+  const featured = ['nutriomn', 'skypilot-riselab', 'primitivebench']
     .map((slug) => data.projects.find((p) => p.slug === slug))
     .filter(Boolean)
 
@@ -99,13 +105,13 @@ export default function EditorialPortfolio() {
           <section className={styles.section} id="work">
             <div className={styles.sectionHead}>
               <span className={styles.index}>01 / Selected work</span>
-              <h2>AI systems with public proof.</h2>
-              <p>Evaluation infrastructure, multimodal products, retrieval agents, and production systems with real users and adoption.</p>
+              <h2>AI infrastructure and products.</h2>
+              <p>Production systems, accepted open-source work, measurable products, and public proof where available.</p>
             </div>
 
             <div className={styles.featured}>
-              {featured.map((project, i) => (
-                <Reveal key={project.slug} className={`${styles.feature} ${i % 2 === 1 ? styles.featureReverse : ''}`} amount={0.2}>
+              {featured.map((project) => (
+                <Reveal key={project.slug} className={styles.feature} amount={0.2}>
                   <Tilt className={styles.featureMediaWrap} max={7}>
                     <FeatureMedia
                       src={project.thumb || project.media}
@@ -189,14 +195,11 @@ export default function EditorialPortfolio() {
               </Reveal>
               <Reveal className={styles.aboutBody} delay={0.12}>
                 <p>
-                  As a technical founder I&apos;ve shipped a <strong>Mongolian-first multimodal nutrition app</strong> to 2,500+ users,
-                  co-founded <strong>PrimitiveBench</strong> — a vendor-neutral evaluation layer for AI infrastructure now partnered with CalCompute — and
-                  built recommendation and retrieval systems serving students across 16+ universities.
+                  I&apos;ve merged a production infrastructure change into <strong>SkyPilot</strong> through Berkeley RISELab, with five more contributions active, and built <strong>NutrioMN</strong>, an angel-funded multimodal nutrition app with 50K+ users, $20K+ MRR, and a #2 App Store ranking in Mongolia.
                 </p>
                 <p>
-                  The throughline is discipline around the model: <strong>structured outputs</strong>, golden datasets, agent traces,
-                  deterministic fallbacks, and CI eval gates. Flexible reasoning becomes a reliable product only when its output is
-                  measurable, debuggable, and safe downstream.
+                  The throughline is reliable infrastructure around probabilistic systems: scheduling, failure handling, structured outputs,
+                  golden datasets, traces, deterministic fallbacks, and CI gates. AI becomes a product only when the system around it is measurable and debuggable.
                 </p>
                 <p>
                   I move at founder speed but build with engineering restraint — because taste, distribution, and reliability
@@ -237,8 +240,8 @@ export default function EditorialPortfolio() {
                   <span className={styles.expPeriod}><b>{String(i + 1).padStart(2, '0')}</b> {item.period}</span>
                   <div className={styles.expMain}>
                     <h3>{item.role}</h3>
-                    <div className={styles.expCompany}>{item.company}</div>
-                    <p>{item.detail}</p>
+                    <div className={styles.expCompanyRow}>{item.logo ? <span className={styles.expLogo}><Image src={item.logo} alt={item.logoAlt || ''} fill sizes="120px" /></span> : null}<div className={styles.expCompany}>{item.company}</div></div>
+                    {item.bullets ? <ul className="list-disc space-y-3 pl-5">{item.bullets.map((bullet) => <li key={bullet}><p>{bullet}</p></li>)}</ul> : <p>{item.detail}</p>}
                     <div className={styles.expTags}>
                       {item.tech.map((t) => <Tag key={t}>{t}</Tag>)}
                     </div>
@@ -249,7 +252,7 @@ export default function EditorialPortfolio() {
           </section>
 
           {/* ---------------- SKILLS ---------------- */}
-          <section className={styles.section} aria-label="Technical stack">
+          <section className={styles.section} id="skills" aria-label="Technical stack">
             <div className={styles.sectionHead}>
               <span className={styles.index}>05 / Stack</span>
               <h2>A practical technical range.</h2>
@@ -284,6 +287,7 @@ export default function EditorialPortfolio() {
               {data.github ? (
                 <a className={`${styles.btn} ${styles.btnGhost}`} href={data.github} target="_blank" rel="noreferrer"><Github /> GitHub</a>
               ) : null}
+              <a className={`${styles.btn} ${styles.btnGhost}`} href={data.resume} target="_blank" rel="noreferrer">Resume <ArrowUpRight /></a>
               <a className={`${styles.btn} ${styles.btnGhost}`} href="https://www.primitivebench.com/" target="_blank" rel="noreferrer">PrimitiveBench <ArrowUpRight /></a>
             </Reveal>
           </section>

@@ -6,7 +6,7 @@ import { ArrowUpRight } from './icons'
 
 const GREETING = {
   role: 'assistant',
-  text: "I'm KhasOS — a local agent that runs in your browser, grounded entirely on Khas's real work. Ask about a project, his LLMOps and eval infrastructure, the metrics, or whether he fits a role. This whole assistant is a demo that he ships products, not just talks about them.",
+  text: "I'm KhasOS — a local, source-grounded portfolio agent. Ask about Khas's SkyPilot contributions, RISELab work and NutrioMN growth, LLMOps systems, shipped products, metrics, or role fit.",
   sources: [],
   instant: true,
 }
@@ -31,7 +31,7 @@ function Typewriter({ text, onTick }) {
 
 export default function KhasOS() {
   const reduceMotion = useReducedMotion()
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(true)
   const [messages, setMessages] = useState([GREETING])
   const [input, setInput] = useState('')
   const [thinking, setThinking] = useState(false)

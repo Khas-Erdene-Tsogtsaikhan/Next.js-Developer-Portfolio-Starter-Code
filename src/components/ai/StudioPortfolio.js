@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import Head from 'next/head'
+import Image from 'next/image'
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowDown, Check, Code2, FileText, GitPullRequest, GraduationCap, MapPin, Users } from 'lucide-react'
 import { resumePortfolio as data } from '@/data/resumePortfolio'
@@ -21,19 +22,19 @@ import SystemHighlights from './SystemHighlights'
 import styles from '@/styles/StudioPortfolio.module.css'
 
 const metrics = [
-  { value: 2500, suffix: '+', label: 'NutrioMN users', signal: 'Production adoption' },
-  { value: 5, prefix: '$', suffix: 'K', label: 'PrimitiveBench MRR', signal: 'Enterprise revenue' },
-  { value: 100, suffix: '+', label: 'GitHub stars', signal: 'Open-source pull' },
-  { value: 40000, suffix: '+', label: 'students reached', signal: 'CourseLynx footprint' },
+  { value: 1, label: 'SkyPilot PR', signal: 'Merged upstream · 5 active' },
+  { value: 50000, suffix: '+', label: 'NutrioMN users', signal: 'Production adoption' },
+  { value: 2, prefix: '#', label: 'App Store ranking', signal: 'Mongolia App Store' },
+  { value: 100, suffix: '+', label: 'PrimitiveBench stars', signal: 'Open-source pull' },
 ]
 
 const specialization = [
+  'Distributed AI infrastructure',
+  'Multi-cloud orchestration',
   'Agent evaluation',
   'LLMOps',
   'RAG + tool calling',
-  'Structured outputs',
-  'CI/CD eval gates',
-  'Agent tracing',
+  'Production backend systems',
 ]
 
 export default function StudioPortfolio() {
@@ -47,6 +48,7 @@ export default function StudioPortfolio() {
   const visualY = useTransform(heroProgress, [0, 1], [0, -38])
   const visualScale = useTransform(heroProgress, [0, 1], [1, .97])
   const tickerX = useTransform(scrollYProgress, [0, 1], ['0%', '-12%'])
+  const infrastructureProjects = data.projects.filter((project) => project.slug === 'skypilot-riselab')
   const flagshipProjects = data.projects.filter((project) => ['primitivebench', 'nutriomn'].includes(project.slug))
   const agentProjects = data.projects.filter((project) => ['courselynx', 'pm-ai', 'neuron-book', 'curio-ai'].includes(project.slug))
   const operatorProjects = data.projects.filter((project) => project.slug === 'vault-collection')
@@ -71,21 +73,21 @@ export default function StudioPortfolio() {
           <section className={styles.hero} id="home" ref={heroRef}>
             <div className={styles.heroGrid} aria-hidden="true" />
             <HeroBootSequence className={styles.heroCopy} style={reduceMotion ? undefined : { y: copyY, opacity: copyOpacity }}>
-              <motion.div variants={bootItem}><Badge variant="outline" className={styles.availability}><span /> Open to AI agents, LLMOps & startup engineering roles</Badge></motion.div>
+              <motion.div variants={bootItem}><Badge variant="outline" className={styles.availability}><span /> Open to AI infrastructure, LLMOps & backend roles</Badge></motion.div>
               <motion.p className={styles.heroName} variants={bootItem}>{data.name}</motion.p>
-              <motion.h1 variants={bootHeadline} aria-label="AI agents and LLMOps founder-engineer">
-                <span className={styles.heroLine}><motion.span variants={bootItem}>AI agents &amp; LLMOps</motion.span></span>
+              <motion.h1 variants={bootHeadline} aria-label="AI infrastructure and agent systems engineer">
+                <span className={styles.heroLine}><motion.span variants={bootItem}>AI infrastructure</motion.span></span>
                 <span className={`${styles.heroLine} ${styles.heroAccentLine}`}><motion.span variants={bootItem}>founder-engineer.</motion.span></span>
               </motion.h1>
-              <motion.p variants={bootItem}>I build reliable agentic AI systems: eval harnesses, RAG pipelines, structured outputs, tool-call workflows, and production products that survive outside the demo.</motion.p>
+              <motion.p variants={bootItem}>I build reliable AI systems across the stack: multi-cloud GPU orchestration, open-source infrastructure, evaluation harnesses, retrieval agents, and production products that survive outside the demo.</motion.p>
               <motion.div className={styles.specializationStrip} variants={bootItem}>{specialization.map((item) => <Badge variant="secondary" key={item}>{item}</Badge>)}</motion.div>
-              <motion.div className={styles.credibilityChips} variants={bootItem}><Badge variant="secondary">PrimitiveBench co-founder</Badge><Badge variant="secondary">3x hackathon wins</Badge><Badge variant="secondary">2,500+ product users</Badge></motion.div>
+              <motion.div className={styles.credibilityChips} variants={bootItem}><Badge variant="secondary">1 SkyPilot PR merged · 5 active</Badge><Badge variant="secondary">Berkeley RISELab · NutrioMN</Badge><Badge variant="secondary">#2 App Store Mongolia</Badge></motion.div>
               <motion.div className={styles.heroActions} variants={bootItem}>
                 <Magnetic><Button asChild size="lg"><a href="#projects">See selected work <ArrowDown /></a></Button></Magnetic>
-                <Magnetic><Button asChild size="lg" variant="outline"><a href="#resume"><FileText /> Career snapshot</a></Button></Magnetic>
+                <Magnetic><Button asChild size="lg" variant="outline"><a href={data.resume} target="_blank" rel="noreferrer"><FileText /> Open resume</a></Button></Magnetic>
               </motion.div>
               <motion.div className={styles.heroFacts} variants={bootItem}>
-                <span><MapPin /> Berkeley, CA</span><span><GraduationCap /> UC Berkeley EECS · Fall 2027</span>
+                <span><MapPin /> Berkeley, CA</span><span><GraduationCap /> UC Berkeley EECS · May 2028</span>
               </motion.div>
             </HeroBootSequence>
 
@@ -103,6 +105,10 @@ export default function StudioPortfolio() {
 
           <AnimatedSection id="projects">
             <div className={styles.sectionHeading}><span>01 / SELECTED WORK</span><div><h2>AI systems with public proof.</h2><p>Evaluation infrastructure, multimodal products, retrieval agents, and production systems with real users or adoption.</p></div></div>
+            <div className={styles.projectSubsection}>
+              <div className={styles.projectSubhead}><span>OPEN-SOURCE AI INFRASTRUCTURE</span><p>Core upstream work on distributed compute orchestration, multi-cloud backends, and developer-facing Linux tooling.</p></div>
+              <div className={`${styles.projectGrid} ${styles.infrastructureGrid}`}>{infrastructureProjects.map((project, index) => <StudioProjectCard project={project} index={index} key={project.slug} />)}</div>
+            </div>
             <div className={styles.projectSubsection}>
               <div className={styles.projectSubhead}><span>FLAGSHIP AI SYSTEMS</span><p>Evaluation infrastructure beside a funded, fine-tuned multimodal product.</p></div>
               <div className={`${styles.projectGrid} ${styles.leadGrid}`}>{flagshipProjects.map((project, index) => <StudioProjectCard project={project} featured={false} index={index} key={project.slug} />)}</div>
@@ -137,8 +143,8 @@ export default function StudioPortfolio() {
           <AnimatedSection id="experience" className={styles.surfaceSection}>
             <div className={styles.sectionHeading}><span>03 / EXPERIENCE</span><div><h2>Founder speed, engineering discipline.</h2><p>Production ownership inside small teams and real constraints.</p></div></div>
             <div className={styles.experienceLayout}>
-              <div className={styles.timeline}>{data.experience.map((item, index) => <motion.article key={`${item.company}-${item.period}`} initial={reduceMotion ? false : { opacity: 0, y: 32, filter: 'blur(8px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: true, amount: .35 }} transition={{ duration: .8, delay: index * .06, ease: [0.16, 1, 0.3, 1] }}><div><span>{item.period}</span><i /></div><div><small>0{index + 1}</small><h3>{item.role}</h3><strong>{item.company}</strong><p>{item.detail}</p><div className={styles.experienceTags}>{item.tech.map((tech) => <Badge variant="secondary" key={tech}>{tech}</Badge>)}</div></div></motion.article>)}</div>
-              <Card className={styles.resumeCard} id="resume"><FileText /><Badge variant="outline">Resume snapshot</Badge><h3>Built for zero-to-one.</h3><p>Berkeley EECS, AI systems and LLMOps specialization, founder experience, open-source infrastructure, and ownership from build through distribution.</p><Button asChild variant="outline"><a href={`mailto:${data.email}`}>Request full resume</a></Button></Card>
+              <div className={styles.timeline}>{data.experience.map((item, index) => <motion.article key={`${item.company}-${item.period}`} initial={reduceMotion ? false : { opacity: 0, y: 32, filter: 'blur(8px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: true, amount: .35 }} transition={{ duration: .8, delay: index * .06, ease: [0.16, 1, 0.3, 1] }}><div><span>{item.period}</span><i /></div><div><small>0{index + 1}</small><h3>{item.role}</h3><div className={styles.experienceCompany}>{item.logo ? <span><Image src={item.logo} alt={item.logoAlt || ''} fill sizes="140px" /></span> : null}<strong>{item.company}</strong></div>{item.bullets ? <ul>{item.bullets.map((bullet) => <li key={bullet}><p>{bullet}</p></li>)}</ul> : <p>{item.detail}</p>}<div className={styles.experienceTags}>{item.tech.map((tech) => <Badge variant="secondary" key={tech}>{tech}</Badge>)}</div></div></motion.article>)}</div>
+              <Card className={styles.resumeCard} id="resume"><FileText /><Badge variant="outline">Resume snapshot</Badge><h3>AI infrastructure with founder range.</h3><p>Berkeley EECS, distributed systems, LLMOps, production backend engineering, open-source contributions, and ownership from build through distribution.</p><Button asChild variant="outline"><a href={data.resume} target="_blank" rel="noreferrer">Open full resume</a></Button></Card>
             </div>
           </AnimatedSection>
 

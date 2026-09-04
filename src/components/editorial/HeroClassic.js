@@ -17,7 +17,7 @@ export default function HeroClassic({ data }) {
     <section className={styles.hero} id="home" ref={heroRef}>
       <motion.div className={styles.heroTop} style={reduceMotion ? undefined : { opacity: heroFade }}>
         <Reveal className={`${styles.heroAvail} ${styles.availShine}`} delay={0.05} y={0}>
-          <span className={styles.pulse} /> Open to AI systems, LLMOps &amp; founding-engineer roles
+          <span className={styles.pulse} /> Open to AI infrastructure, LLMOps &amp; backend roles
         </Reveal>
         <Reveal className={styles.heroName} delay={0.1} y={0}>
           {data.name}
@@ -27,7 +27,7 @@ export default function HeroClassic({ data }) {
       <motion.div style={reduceMotion ? undefined : { y: heroLift, opacity: heroFade }}>
         <StaggerGroup>
           <h1 className={styles.heroHeadline}>
-            <span className={styles.line}><motion.span variants={riseItem} style={{ display: 'inline-block' }}>AI products.</motion.span></span>
+            <span className={styles.line}><motion.span variants={riseItem} style={{ display: 'inline-block' }}>AI infrastructure.</motion.span></span>
             <span className={styles.line}>
               <motion.span variants={riseItem} style={{ display: 'inline-block' }}>
                 Built. <em className={styles.mark}>Scaled.</em>
@@ -39,20 +39,19 @@ export default function HeroClassic({ data }) {
         <div className={styles.heroLower}>
           <Reveal delay={0.15}>
             <p className={styles.heroIntro}>
-              I build <strong>production AI products</strong> and the infrastructure that makes them
-              reliable — from multimodal apps and recommendation agents to <strong>evaluation gates</strong>{' '}
-              for high-stakes LLM systems.
+              I build <strong>production AI infrastructure</strong> and products — from multi-cloud GPU orchestration
+              and open-source backend systems to <strong>evaluation gates</strong>, retrieval agents, and multimodal apps.
             </p>
             <div className={styles.heroActions}>
               <Magnetic strength={0.22}>
                 <a className={`${styles.btn} ${styles.btnPrimary}`} href="#work">Selected work <ArrowDown /></a>
               </Magnetic>
               <Magnetic strength={0.22}>
-                <a className={`${styles.btn} ${styles.btnGhost}`} href="#contact"><FileText /> Get in touch</a>
+                <a className={`${styles.btn} ${styles.btnGhost}`} href={data.resume} target="_blank" rel="noreferrer"><FileText /> Resume</a>
               </Magnetic>
             </div>
             <div className={styles.heroTags}>
-              {['PrimitiveBench co-founder', '3× hackathon wins', '2,500+ product users'].map((t) => (
+              {['1 SkyPilot PR merged · 5 active', 'Berkeley RISELab · NutrioMN', '#2 App Store Mongolia'].map((t) => (
                 <span className={styles.tag} key={t}>{t}</span>
               ))}
             </div>
@@ -74,10 +73,10 @@ export default function HeroClassic({ data }) {
                   ))}
                 </div>
               </div>
-              <div><span>Role</span><span>Technical founder · AI systems</span></div>
+              <div><span>Role</span><span>AI infrastructure engineer · founder</span></div>
               <div><span>Based</span><span>Berkeley, California</span></div>
               <div><span>Studying</span><span>UC Berkeley EECS · {data.graduation}</span></div>
-              <div><span>Now</span><span>PrimitiveBench &amp; NutrioMN</span></div>
+              <div><span>Now</span><span>NutrioMN · Berkeley RISELab</span></div>
             </div>
           </Reveal>
         </div>

@@ -109,7 +109,10 @@ body {
   overflow-x: hidden;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  position: relative;
+  scroll-behavior: smooth;
+}
 
 body {
   color: rgb(var(--foreground-rgb));

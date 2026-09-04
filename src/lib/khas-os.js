@@ -1,13 +1,13 @@
 import { resumePortfolio } from '../data/resumePortfolio.js'
 
 export const KHAS_OS_PROMPTS = [
+  'Show SkyPilot PR work',
   'Why should we interview Khas?',
-  'Show AI agent projects',
-  'Summarize LLMOps experience',
+  'Summarize AI infrastructure experience',
   'Best project for backend role',
   'What has Khas shipped?',
   'Explain PrimitiveBench',
-  'Compare Khas to other interns',
+  'Explain NutrioMN growth',
 ]
 
 const stopWords = new Set(['a', 'about', 'and', 'are', 'erdene', 'for', 'how', 'i', 'in', 'is', 'khas', 'me', 'my', 'of', 'on', 'or', 'the', 'to', 'what', 'why', 'with'])
@@ -17,6 +17,9 @@ const expansions = {
   llmops: ['evaluation', 'eval', 'tracing', 'observability', 'deployment', 'structured'],
   rag: ['retrieval', 'vector', 'grounding', 'chroma'],
   vision: ['vlm', 'multimodal', 'image', 'recognition'],
+  infrastructure: ['distributed', 'multicloud', 'kubernetes', 'skypilot', 'backend', 'gpu'],
+  distributed: ['orchestration', 'multicloud', 'kubernetes', 'skypilot', 'backend'],
+  skypilot: ['riselab', 'multicloud', 'orchestration', 'linux', 'distributed'],
   founder: ['startup', 'operator', 'revenue', 'funding', 'users'],
   hire: ['role', 'fit', 'engineering', 'operator', 'impact'],
 }
@@ -40,7 +43,7 @@ const projectDocuments = resumePortfolio.projects.map((project) => ({
   href: `/projects/${project.slug}`,
   label: `${project.title} case study`,
   tags: [project.type, project.role, ...project.stack].join(' '),
-  body: [project.description, project.problem, project.built, project.impact, project.learned].join(' '),
+  body: [project.description, project.problem, project.built, project.impact, project.learned, ...(project.evidenceTemplates || []).flatMap((item) => [item.title, item.description, item.status]), project.research?.title, project.research?.summary, project.research?.limitations].filter(Boolean).join(' '),
   excerpt: `${project.description} ${project.impact}`,
 }))
 
@@ -70,18 +73,18 @@ const profileDocuments = [
     title: 'Founder-engineer profile',
     href: '/#resume',
     label: 'Founder profile',
-    tags: 'Berkeley EECS founder operator startup business AI systems LLMOps role fit',
+    tags: 'Berkeley EECS founder operator startup business AI infrastructure distributed systems LLMOps role fit',
     body: `${resumePortfolio.intro} Khas is a Berkeley EECS founder-engineer who has built businesses before tech, ships zero-to-one products, and connects model quality to users, distribution, revenue, and technical reliability.`,
-    excerpt: 'Berkeley EECS founder-engineer specializing in agentic AI and LLMOps, with production product, startup, revenue, funding, and open-source experience.',
+    excerpt: 'Berkeley EECS infrastructure and AI systems engineer with merged open-source contributions, distributed-systems work, production products, startup ownership, and LLMOps depth.',
   },
   {
     id: 'proof',
     title: 'Operating proof',
     href: '/#projects',
     label: 'Selected work',
-    tags: 'metrics users revenue stars students hackathon funding proof',
-    body: '2,500+ NutrioMN users, $5K PrimitiveBench MRR, 100+ GitHub stars, 40,000+ students reached through CourseLynx, three hackathon wins across seven hackathons, and an angel-funded grant.',
-    excerpt: 'Proof includes 2,500+ product users, $5K PrimitiveBench MRR, 100+ GitHub stars, 40,000+ students reached, and three hackathon wins.',
+    tags: 'metrics users revenue stars students hackathon funding proof pull requests app store',
+    body: 'One production PR merged into SkyPilot main, five additional SkyPilot PRs active or in review, 50K+ NutrioMN users, #2 on the App Store in Mongolia, $20K+ MRR and angel funding, 100+ PrimitiveBench GitHub stars, 40,000+ CourseLynx users, and three hackathon wins.',
+    excerpt: 'Proof includes one verified merged SkyPilot PR plus five active contributions, a #2 App Store ranking in Mongolia, 50K+ product users, $20K+ MRR and angel funding, 100+ open-source stars, and 40,000+ users reached through CourseLynx.',
   },
 ]
 
@@ -106,7 +109,8 @@ export function retrieveKhasKnowledge(query, limit = 3) {
 }
 
 const sources = {
-  profile: [{ label: 'Resume snapshot', href: '/#resume' }, { label: 'Experience', href: '/#experience' }],
+  profile: [{ label: 'Resume', href: resumePortfolio.resume }, { label: 'Experience', href: '/#experience' }],
+  skypilot: [{ label: 'SkyPilot · Berkeley RISELab', href: '/projects/skypilot-riselab' }, { label: 'SkyPilot GitHub', href: 'https://github.com/skypilot-org/skypilot' }],
   primitive: [{ label: 'PrimitiveBench', href: '/projects/primitivebench' }, { label: 'AI systems', href: '/#systems' }],
   nutrio: [{ label: 'NutrioMN', href: '/projects/nutriomn' }],
   comparison: [{ label: 'PM.ai', href: '/projects/pm-ai' }, { label: 'NeuronBook', href: '/projects/neuron-book' }],
@@ -145,6 +149,9 @@ function intentFor(query) {
   if (value.includes('why hire') || value.includes('why should we interview') || value.includes('role fit') || value.includes('fit for')) return 'hire'
   if (value.includes('interview')) return 'interview'
   if (value.includes('backend role')) return 'backend'
+  if (value.includes('portage') || value.includes('kv cache') || value.includes('inference state') || value.includes('nsdi') || value.includes('research draft')) return 'portage'
+  if (value.includes('skypilot') || value.includes('rise lab') || value.includes('riselab') || value.includes('merged pr') || value.includes('pull request')) return 'skypilot'
+  if (value.includes('distributed system') || value.includes('gpu orchestration') || value.includes('ai infrastructure')) return 'infrastructure'
   if (value.includes('strongest') || value.includes('best project')) return 'strongest'
   if (value.includes('primitivebench')) return 'primitive'
   if (value.includes('nutrio')) return 'nutrio'
@@ -185,26 +192,26 @@ export function answerKhasQuestion(query, context = {}) {
   }
   if (intent === 'thanks') return {
     text: 'Anytime. If you’re evaluating fit, the most revealing next questions are usually about PrimitiveBench, how I engineer reliable agents, or what I owned beyond the code.',
-    sources: [{ label: 'Selected work', href: '/#projects' }],
+    sources: [{ label: 'Selected work', href: '/#work' }],
   }
   if (intent === 'goodbye') return {
     text: 'Thanks for stopping by. The case studies and GitHub are the best places to verify the work—hope we get to build something ambitious together.',
-    sources: [{ label: 'GitHub', href: resumePortfolio.github }, { label: 'Case studies', href: '/#projects' }],
+    sources: [{ label: 'GitHub', href: resumePortfolio.github }, { label: 'Case studies', href: '/#work' }],
   }
   if (intent === 'help') return {
     text: 'You can ask me naturally about projects, architecture, AI agents, LLMOps, RAG, evaluation, technical stack, startup experience, traction, education, availability, or role fit. I can also handle follow-ups like “tell me more,” “what stack did you use?” and “what was hard?”',
-    sources: [{ label: 'Portfolio knowledge base', href: '/#projects' }],
+    sources: [{ label: 'Portfolio knowledge base', href: '/#work' }],
   }
   if (intent === 'identity') return {
     text: 'I’m KhasOS: a local, source-grounded portfolio assistant for Khas-Erdene. I run entirely in the browser, route questions to verified portfolio context, rank relevant sources, and return grounded answers without an external model or API.',
     sources: [{ label: 'AI systems', href: '/#systems' }],
   }
   if (intent === 'availability') return {
-    text: 'I’m seeking AI systems, LLMOps, applied AI, backend, and startup engineering roles. Before graduating, I’m open to internships and high-ownership part-time opportunities; full-time roles should align with my expected Fall 2027 graduation timeline.',
+    text: 'I’m seeking AI infrastructure, distributed systems, LLMOps, backend, and high-ownership startup engineering roles. Before graduating, I’m open to internships and meaningful part-time work; full-time roles should align with my expected May 2028 graduation timeline.',
     sources: [{ label: 'Contact and role fit', href: '/#contact' }, { label: 'Experience', href: '/#experience' }],
   }
   if (intent === 'education') return {
-    text: 'I’m studying Electrical Engineering and Computer Science at UC Berkeley, with an expected graduation in Fall 2027. My coursework includes data structures, machine learning and AI systems, probability, computer systems, and software engineering.',
+    text: 'I’m studying Electrical Engineering and Computer Science at UC Berkeley, with an expected graduation in May 2028. My coursework includes data structures and algorithms, computer networks, machine structures, discrete mathematics, software engineering, full-stack development, and linear algebra.',
     sources: [{ label: 'Career profile', href: '/#resume' }],
   }
   if (intent === 'location') return {
@@ -216,12 +223,12 @@ export function answerKhasQuestion(query, context = {}) {
     sources: [{ label: 'Email Khas', href: `mailto:${resumePortfolio.email}` }, { label: 'LinkedIn', href: resumePortfolio.linkedin }, { label: 'GitHub', href: resumePortfolio.github }],
   }
   if (intent === 'metrics') return {
-    text: 'The headline proof points are 2,500+ NutrioMN users, $5K PrimitiveBench MRR, 100+ GitHub stars, 40,000+ students reached through CourseLynx, a 300+ person NutrioMN waitlist, and three wins across seven hackathons.',
+    text: 'The headline proof points are one verified production PR merged into SkyPilot main with five additional PRs active or in review, #2 on the App Store in Mongolia, 50K+ NutrioMN users, $20K+ MRR and angel funding, 100+ PrimitiveBench stars, 40,000+ CourseLynx users, and three hackathon wins.',
     sources: [{ label: 'Selected outcomes', href: '/#home' }, { label: 'Selected work', href: '/#projects' }],
   }
   if (intent === 'projects') return {
-    text: 'I’ve shipped PrimitiveBench, NutrioMN, CourseLynx systems, Curio AI infrastructure, NeuronBook, PM.ai, VAULT Collection OS, and a Google Ads Transparency Monitor. The clearest agent projects are CourseLynx, Curio AI, NeuronBook, and PM.ai; PrimitiveBench is the strongest evaluation-infrastructure proof.',
-    sources: [{ label: 'All case studies', href: '/#projects' }],
+    text: 'My work spans core SkyPilot contributions through Berkeley RISELab, PrimitiveBench, NutrioMN, CourseLynx systems, Curio AI, NeuronBook, PM.ai, VAULT Collection OS, and a Google Ads Transparency Monitor. SkyPilot is the strongest open-source infrastructure proof; PrimitiveBench is the strongest evaluation proof; NutrioMN is the strongest founder-product proof.',
+    sources: [{ label: 'All case studies', href: '/#work' }],
   }
   if (intent === 'operator') return {
     text: 'I approach engineering like an operator: start with a painful problem, ship the smallest credible product, get it in front of users, and connect what works to distribution or revenue. I ran three businesses before tech, have led interns, raised angel funding, pitched to founders and investors, and built both consumer products and technical infrastructure.',
@@ -233,12 +240,24 @@ export function answerKhasQuestion(query, context = {}) {
   }
 
   if (intent === 'summary') return {
-    text: 'I’m a Berkeley EECS founder-engineer specializing in agentic AI and LLMOps. I’ve built vendor-neutral evaluation infrastructure, multimodal consumer AI, retrieval agents, and full-stack products—and I pair that technical depth with an operator mindset: 2,500+ users, $5K PrimitiveBench MRR, 100+ GitHub stars, an angel-funded product, and experience shipping inside early-stage teams.',
+    text: 'I’m a Berkeley EECS AI infrastructure engineer and founder-builder. I’ve merged a production change into SkyPilot with five additional contributions active, created vendor-neutral evaluation infrastructure, and shipped a multimodal consumer app to #2 on the App Store in Mongolia. I combine backend and distributed-systems depth with LLMOps, product ownership, and startup execution.',
     sources: sources.profile,
   }
   if (intent === 'strongest') return {
-    text: 'PrimitiveBench is my strongest LLMOps signal. I co-founded the vendor-neutral evaluation layer, designed its dataset → adapter → scorer → result-schema architecture, added statistical separability and held-out evaluation controls, reached 100+ GitHub stars, converted evaluation work into $5K MRR, and established CalCompute partnership proof. NutrioMN is the complementary founder signal because it shows I can turn AI into a funded product with 2,500+ users.',
-    sources: [...sources.primitive, ...sources.nutrio],
+    text: 'For AI infrastructure or backend roles, SkyPilot is a strong signal: one verified production PR merged upstream into a 10K+ star compute platform, five additional contributions active or in review, and a separate systems-research workstream through Berkeley RISELab. For LLMOps, PrimitiveBench is strongest. For founder-product roles, NutrioMN shows a #2 App Store ranking in Mongolia, 50K+ users, and $20K+ MRR and angel funding.',
+    sources: [...sources.skypilot, ...sources.primitive, ...sources.nutrio],
+  }
+  if (intent === 'skypilot') return {
+    text: 'Through Berkeley RISELab, I have one verified pull request merged into SkyPilot main and five additional pull requests in development, maintainer discussion, or review. Merged PR #10286 prevents API-server basic-auth passwords from leaking through human-readable CLI output and adds focused URL-handling tests. The active PRs are intentionally not counted as merged. Portage is a separate research workstream, not another PR claim.',
+    sources: [...sources.skypilot, { label: 'Merged PR #10286', href: 'https://github.com/skypilot-org/skypilot/pull/10286' }],
+  }
+  if (intent === 'portage') return {
+    text: 'Portage is a separate Berkeley RISELab systems-research workstream on whether a recovering cross-cloud AI agent should transfer raw KV cache, compress it, or carry smaller durable artifacts and recompute. The current draft combines exact state-size arithmetic, break-even analysis, 1,334 simulated workflows, an MILP oracle, and a network harness. Its results are analytic and simulated—not final hardware benchmarks—and cross-cloud GPU validation is still in progress.',
+    sources: [{ label: 'Portage research section', href: '/projects/skypilot-riselab' }],
+  }
+  if (intent === 'infrastructure') return {
+    text: 'My AI infrastructure experience spans complementary systems work: through Berkeley RISELab, I contribute production Python changes to SkyPilot’s multi-cloud infrastructure and Linux CLI. PrimitiveBench adds evaluation jobs, async execution, Redis caching, tracing, and CI/CD gates.',
+    sources: [...sources.skypilot, ...sources.primitive],
   }
   if (intent === 'primitive') return {
     text: 'PrimitiveBench is vendor-neutral evaluation infrastructure for the primitives behind AI systems, including search, extraction, reranking, retrieval, OCR, vector databases, and memory. I designed a modular dataset → adapter → scorer → result-schema pipeline with reproducible runs, held-out evaluation, confidence intervals, and slice-level reporting. It reached 100+ GitHub stars, generated $5K MRR from early evaluation customers, and earned CalCompute partnership proof.',
@@ -249,7 +268,7 @@ export function answerKhasQuestion(query, context = {}) {
     sources: sources.primitive,
   }
   if (intent === 'nutrio') return {
-    text: 'NutrioMN is my Mongolian-first multimodal nutrition product. I built the React Native app around a fine-tuned vision-language model trained on 400 labeled Mongolian food images, routed inference through Supabase Edge Functions, validated calorie and macro outputs into structured product state, and added local-food matching plus manual fallbacks. It reached 2,500+ users, went through 8+ TestFlight iterations, built a 300+ person waitlist, and received an angel-funded grant.',
+    text: 'NutrioMN is my Mongolian-first multimodal nutrition product. I built the React Native app and Dockerized FastAPI services around vision-language inference, constrained calorie and macro outputs, localized food matching, subscriptions, scan history, and production monitoring. The angel-funded app reached a #2 App Store ranking in Mongolia, 50K+ users, and $20K+ MRR. I optimized AI/ML inference through prompt compression, caching, and constrained outputs; led 6 interns through Agile sprints, code reviews, monitoring, and production releases; and drove 3M+ views with 3 gym sponsorships.',
     sources: sources.nutrio,
   }
   if (intent === 'comparison') return {
@@ -261,26 +280,26 @@ export function answerKhasQuestion(query, context = {}) {
     sources: sources.profile,
   }
   if (intent === 'backend') return {
-    text: 'PrimitiveBench is the strongest backend-role case study because it demonstrates modular Python evaluation infrastructure, reproducible run contracts, scorer and statistics layers, result schemas, and an MCP query surface. CourseLynx adds production API, ingestion, validation, and test coverage; NutrioMN adds edge inference and persistent product state.',
-    sources: [{ label: 'PrimitiveBench', href: '/projects/primitivebench' }, { label: 'CourseLynx', href: '/projects/courselynx' }, { label: 'NutrioMN', href: '/projects/nutriomn' }],
+    text: 'SkyPilot is the strongest backend-role signal because it shows a production change accepted into a mature multi-cloud infrastructure codebase. NutrioMN adds Dockerized FastAPI services on AWS, PostgreSQL/Supabase, and production inference optimization at 50K+ user scale. PrimitiveBench demonstrates async evaluation jobs and multi-tenant APIs, while CourseLynx adds 99.4% reliable ETL and a p95 latency reduction from 820 ms to 510 ms.',
+    sources: [...sources.skypilot, ...sources.nutrio, { label: 'PrimitiveBench', href: '/projects/primitivebench' }, { label: 'CourseLynx', href: '/projects/courselynx' }],
   }
   if (intent === 'differentiation') return {
-    text: 'Compared with a typical internship profile, my differentiator is ownership breadth backed by evidence. I’ve contributed inside startups, but I’ve also co-founded evaluation infrastructure, built a funded consumer AI product to 2,500+ users, led interns, earned revenue, shipped open source, and repeatedly turned model behavior into reliable product state. That makes me useful beyond a narrow ticket queue.',
+    text: 'Compared with a typical internship profile, my differentiator is production breadth backed by evidence: a verified merged PR in a 10K+ star infrastructure project plus five active contributions, distributed GPU systems work, an open-source evaluation platform, a #2 App Store product in Mongolia with 50K+ users, and ownership across engineering, hiring, releases, and distribution. I can operate beyond a narrow ticket queue without losing engineering rigor.',
     sources: sources.profile,
   }
   if (intent === 'interview') return {
     text: 'Good interview questions: 1) How did you prevent PrimitiveBench from producing misleading “one winner” rankings? 2) How would you design an eval gate for a tool-using RAG agent? 3) What failed during NutrioMN’s vision and localization loop? 4) Why did PM.ai need multiple agent stages instead of one prompt? 5) How did CourseLynx separate flexible reasoning from trusted course facts? 6) What would you instrument with OpenTelemetry in a production agent?',
-    sources: [{ label: 'Case studies', href: '/#projects' }, { label: 'AI systems', href: '/#systems' }],
+    sources: [{ label: 'Case studies', href: '/#work' }, { label: 'AI systems', href: '/#systems' }],
   }
   if (intent === 'stack') return {
-    text: 'Core AI/LLMOps: Python, LangChain, LangGraph, RAG, vector search, fine-tuned VLMs, JSON Schema, structured outputs, agent orchestration, OpenAI APIs, evaluation harnesses, and OpenTelemetry. Product stack: TypeScript, JavaScript, React, Next.js, React Native, FastAPI, Node.js, Supabase, Firebase, Postgres, Redis, Chroma, Docker, GitHub Actions, REST APIs, analytics, and CI/CD.',
+    text: 'Infrastructure and backend: Python, Go, Java, C++, FastAPI, PostgreSQL, Redis, Docker, Kubernetes, AWS, Linux, REST APIs, concurrency, CI/CD, observability, and distributed systems. AI/LLMOps: RAG, LangChain, LangGraph, vector search, VLMs, constrained outputs, agent orchestration, evaluation harnesses, and deployment gates. Product: TypeScript, React, Next.js, React Native, and Node.js.',
     sources: sources.stack,
   }
 
   const matches = retrieveKhasKnowledge(contextualQuery)
   if (!matches.length) return {
     text: 'I could not find a confident match in the portfolio knowledge base. Try asking about a named project, AI agents, LLMOps, technical stack, startup experience, metrics, or role fit.',
-    sources: [{ label: 'Browse selected work', href: '/#projects' }],
+    sources: [{ label: 'Browse selected work', href: '/#work' }],
     lowConfidence: true,
   }
 
