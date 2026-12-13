@@ -19,6 +19,11 @@ npm run lint
 npm run build
 ```
 
+## Deployment
+
+Vercel builds each push to `main` in the `khas-erdene-portfolio` project.
+When the production build succeeds, Vercel serves it at [khaserdene.com](https://khaserdene.com).
+
 ## Content
 
 The replacement resume supplied on December 12, 2026 is the source of truth.
