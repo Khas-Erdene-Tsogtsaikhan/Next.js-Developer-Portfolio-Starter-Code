@@ -32,10 +32,13 @@ export default function PersonalPortfolio({ activity }) {
             {' '}Previously, I founded <Link href="/projects/nutriomn">NutrioMN</Link> and researched AI infrastructure at <Link href="/projects/skypilot-riselab">NVIDIA</Link>.
           </p>
           <nav className={styles.links} aria-label="Personal links">
-            <a href={data.resume}>Résumé</a>
-            <a href={data.github}>GitHub</a>
-            <a href={data.linkedin}>LinkedIn</a>
-            <a href={`mailto:${data.email}`}>Email</a>
+            <a href={data.resume}>resume</a>
+            <span aria-hidden="true"> · </span>
+            <a href={data.github}>github</a>
+            <span aria-hidden="true"> · </span>
+            <a href={data.linkedin}>linkedin</a>
+            <span aria-hidden="true"> · </span>
+            <a href={`mailto:${data.email}`}>email</a>
           </nav>
         </header>
 
@@ -48,7 +51,9 @@ export default function PersonalPortfolio({ activity }) {
               <li key={project.slug}>
                 <Link className={styles.workLink} href={`/projects/${project.slug}`}>
                   <span className={styles.workMark} data-project={project.slug} aria-hidden="true">
-                    {project.image ? (
+                    {project.slug === 'skypilot-riselab' ? (
+                      <span className={styles.nvidiaEye} style={{ maskImage: `url(${project.image})` }} />
+                    ) : project.image ? (
                       <Image src={project.image} width={44} height={44} alt="" />
                     ) : (
                       <ChartNoAxesColumnIncreasing size={24} strokeWidth={1.7} />
