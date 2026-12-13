@@ -28,8 +28,8 @@ export default function PersonalPortfolio({ activity }) {
           <h1>khas-erdene.</h1>
           <p className={styles.fullName}>sf bay area <span>·</span> founder <span>·</span> ai researcher</p>
           <p className={styles.bio}>
-            I study EECS at Berkeley. As CTO at <Link href="/projects/avel-aero">Avel</Link>, I build AI agents for private aviation.
-            {' '}Previously, I founded <Link href="/projects/nutriomn">NutrioMN</Link> and researched AI infrastructure at <Link href="/projects/skypilot-riselab">NVIDIA</Link>.
+            i study eecs at Berkeley. as CTO at <Link href="/projects/avel-aero">Avel</Link>, i build ai agents for private aviation.
+            {' '}previously, i founded <Link href="/projects/nutriomn">NutrioMN</Link> and researched ai infrastructure at <Link href="/projects/skypilot-riselab">NVIDIA</Link>.
           </p>
           <nav className={styles.links} aria-label="Personal links">
             <a href={data.resume}>resume</a>
@@ -45,7 +45,7 @@ export default function PersonalPortfolio({ activity }) {
         <GitHubCalendar activity={activity} />
 
         <section className={styles.work} id="work" aria-labelledby="work-heading">
-          <h2 id="work-heading">Selected work</h2>
+          <h2 id="work-heading">selected work</h2>
           <ul className={styles.workList}>
             {selectedWork.map((project) => (
               <li key={project.slug}>

@@ -32,8 +32,8 @@ export default function GitHubCalendar({ activity }) {
     <section className={styles.activity} aria-labelledby="github-heading">
       <div className={styles.activityHeading}>
         <h2 id="github-heading">
-          <a href={activity.source} aria-label={`View my ${activity.year} contributions on GitHub`}>
-            My year on GitHub
+          <a href={activity.source}>
+            my year on github
           </a>
         </h2>
       </div>
