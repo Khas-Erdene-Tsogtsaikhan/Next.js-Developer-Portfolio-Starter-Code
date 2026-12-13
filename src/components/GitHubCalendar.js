@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import activity from '@/data/github-activity.json'
 import styles from '@/styles/Personal.module.css'
 
 const colors = {
@@ -14,7 +13,7 @@ const formatDate = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString('e
   month: 'short', day: 'numeric', timeZone: 'UTC',
 })
 
-export default function GitHubCalendar() {
+export default function GitHubCalendar({ activity }) {
   const [hovered, setHovered] = useState(null)
   const yearStart = Date.UTC(activity.year, 0, 1)
   const firstWeekday = new Date(yearStart).getUTCDay()

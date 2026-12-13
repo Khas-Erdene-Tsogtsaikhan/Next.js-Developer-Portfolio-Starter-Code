@@ -8,7 +8,7 @@ import styles from '@/styles/Personal.module.css'
 
 const selectedWork = data.projects.filter((project) => project.featured)
 
-export default function PersonalPortfolio() {
+export default function PersonalPortfolio({ activity }) {
   return (
     <div className={styles.page}>
       <Head>
@@ -26,7 +26,7 @@ export default function PersonalPortfolio() {
         <header className={styles.hero}>
           <Image src="/images/profile/khas-github.png" alt={data.name} width={96} height={96} className={styles.portrait} priority />
           <h1>khas-erdene.</h1>
-          <p className={styles.fullName}>SF Bay Area <span>·</span> founder, AI researcher</p>
+          <p className={styles.fullName}>sf bay area <span>·</span> founder <span>·</span> ai researcher</p>
           <p className={styles.bio}>
             I study EECS at Berkeley. As CTO at <Link href="/projects/avel-aero">Avel</Link>, I build AI agents for private aviation.
             {' '}Previously, I founded <Link href="/projects/nutriomn">NutrioMN</Link> and researched AI infrastructure at <Link href="/projects/skypilot-riselab">NVIDIA</Link>.
@@ -39,7 +39,7 @@ export default function PersonalPortfolio() {
           </nav>
         </header>
 
-        <GitHubCalendar />
+        <GitHubCalendar activity={activity} />
 
         <section className={styles.work} id="work" aria-labelledby="work-heading">
           <h2 id="work-heading">Selected work</h2>

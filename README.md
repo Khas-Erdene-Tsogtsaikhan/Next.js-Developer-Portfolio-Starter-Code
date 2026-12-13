@@ -45,16 +45,18 @@ the current routes. Their claims are not sources for the current portfolio.
 
 ## GitHub calendar
 
-`src/data/github-activity.json` is a dated snapshot. Refresh it with:
+A daily Vercel cron job at 15:00 UTC calls `/api/refresh-calendar` to regenerate
+the homepage from the public contribution calendar on GitHub. The refresh reads
+daily counts and intensity levels through today's date in San Francisco.
+Vercel keeps the last successful page if GitHub is unavailable.
+The cron endpoint uses the project's production `CRON_SECRET`.
+
+To update the bundled snapshot used for offline local builds, run:
 
 ```bash
 npm run sync:github
 ```
 
-This requires an authenticated GitHub CLI. The script stores daily counts and
-intensity levels, without repository names, commit messages, or credentials.
-The page displays the snapshot's year and last updated date. Enable private
-contributions on your GitHub profile to include anonymized private activity.
-No GitHub token is included in the browser bundle.
+Enable private contributions on your GitHub profile to include anonymized private activity.
 
 Website: https://khaserdene.com
