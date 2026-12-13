@@ -1,1 +1,1 @@
-export { default } from '@/components/editorial/EditorialPortfolio'
+export { default } from '@/components/PersonalPortfolio'

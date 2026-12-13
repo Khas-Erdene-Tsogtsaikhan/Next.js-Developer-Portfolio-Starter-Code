@@ -1,43 +1,55 @@
 # Khas-Erdene Tsogtsaikhan — Portfolio
 
-Production portfolio for Khas-Erdene Tsogtsaikhan, a UC Berkeley EECS student and founder-engineer focused on AI systems, LLMOps, evaluation infrastructure, and zero-to-one products.
+Personal portfolio built with Next.js and React. A centered introduction, real GitHub contribution calendar, selected work, research, and concise project pages.
 
-## Highlights
+## Development
 
-- Recruiter-focused project gallery with technical case studies
-- KhasOS, a local assistant grounded in verified portfolio data
-- AI systems and agent architecture visualizations
-- Responsive motion with reduced-motion support
-- Static Next.js pages with no paid model or chatbot API
-
-## Local development
+Use Node.js 20 or a compatible newer version.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`.
-
-## Quality checks
+Open http://localhost:3000. No environment variables or database are required.
+The initial build downloads the Google font configured in `src/pages/_app.js`.
 
 ```bash
 npm run lint
 npm run build
 ```
 
-GitHub Actions runs both checks on pushes and pull requests.
+## Content
 
-## Structure
+The replacement resume supplied on December 12, 2026 is the source of truth.
+The NVIDIA role title is “AI Infrastructure Researcher”; its former subtitle
+was removed at the owner's request. The original supplied PDF is unchanged.
 
-- `src/components/ai/` — portfolio and KhasOS interface
-- `src/data/resumePortfolio.js` — verified portfolio content
-- `src/lib/khas-os.js` — local retrieval and response logic
-- `src/pages/projects/[slug].js` — case-study routes
-- `public/evidence/` — project evidence and screenshots
+- `src/data/resumePortfolio.js`: current resume-derived content.
+- `src/components/PersonalPortfolio.js`: homepage.
+- `src/components/GitHubCalendar.js`: contribution calendar.
+- `src/pages/projects/[slug].js`: project and research pages.
+- `src/styles/Personal.module.css`: homepage styles.
+- `src/styles/ProjectDetail.module.css`: project page styles.
+- `public/khas-resume.pdf`: edited downloadable resume.
+- `output/pdf/`: standalone edited resume.
+- `branding/github-profile/`: matching GitHub README and profile metadata.
 
-## Contact
+Earlier portfolio components remain in the repository but are not rendered by
+the current routes. Their claims are not sources for the current portfolio.
 
-- Email: `khaserdene_ts@berkeley.edu`
-- LinkedIn: `https://www.linkedin.com/in/khas-erdene-tsogtsaikhan/`
-- GitHub: `https://github.com/Khas-Erdene-Tsogtsaikhan`
+## GitHub calendar
+
+`src/data/github-activity.json` is a dated snapshot. Refresh it with:
+
+```bash
+npm run sync:github
+```
+
+This requires an authenticated GitHub CLI. The script stores daily counts and
+intensity levels, without repository names, commit messages, or credentials.
+The page displays the snapshot's year and last updated date. Enable private
+contributions on your GitHub profile to include anonymized private activity.
+No GitHub token is included in the browser bundle.
+
+Website: https://khaserdene.com
