@@ -14,16 +14,16 @@
 }
 .page ::selection { background: #d6e7f7; }
 .page :is(a, [tabindex]):focus-visible { outline: 2px solid var(--deep-blue); outline-offset: 5px; border-radius: 3px; }
-.main { width: min(620px, calc(100% - 48px)); margin-inline: auto; padding-bottom: 48px; }
+.main { width: min(680px, 88%); margin-inline: auto; padding-bottom: 56px; }
 .skipLink { position: fixed; top: -70px; left: 16px; z-index: 1; padding: 7px 12px; background: var(--paper); }
 .skipLink:focus { top: 10px; }
 
-.hero { text-align: center; padding-top: clamp(34px, 5.2vw, 48px); }
-.portrait { margin: 0 auto 12px; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.hero { text-align: center; padding-top: clamp(36px, 6vw, 50px); }
+.portrait { margin: 0 auto 18px; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; }
 .hero h1 { font-weight: 500; font-size: clamp(35px, 5vw, 43px); line-height: 1.2; letter-spacing: -.042em; }
 .fullName { color: var(--muted); font-size: 14px; margin-top: 4px; }
 .fullName span { margin-inline: 2px; }
-.bio { max-width: 550px; margin: 20px auto 0; font-size: 15px; line-height: 1.75; letter-spacing: -.013em; text-wrap: pretty; }
+.bio { max-width: 600px; margin: 16px auto 0; font-size: 15px; line-height: 1.7; letter-spacing: -.013em; text-wrap: pretty; }
 .bio a { white-space: nowrap; }
 .bio a, .links a {
   color: var(--link);
@@ -34,23 +34,24 @@
   transition: color 140ms ease, text-decoration-color 140ms ease;
 }
 .page :is(.bio, .links) a:is(:hover, :focus-visible) { color: var(--deep-blue); text-decoration-color: currentColor; }
-.links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: clamp(5px, 1.4vw, 10px); margin-top: 16px; }
+.links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: clamp(7px, 1.4vw, 12px); margin-top: 28px; }
 .links span { color: var(--muted); }
 .links a { display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; }
 
-.activity { margin-top: 34px; }
+.activity { margin-top: 44px; text-align: center; }
 .activityHeading, .work > h2 { font-size: 18px; line-height: 1.4; font-weight: 500; letter-spacing: -.035em; }
-.activityHeading h2 { font: inherit; }
 .activityHeading a { color: inherit; }
 .activityHeading a:hover { color: var(--deep-blue); }
-.calendarScroll { margin-top: 13px; overflow-x: auto; }
-.calendar { display: block; width: 100%; }
+.calendar { display: grid; grid-template-columns: 28fr var(--first-band) var(--second-band); margin-top: 18px; text-align: left; }
+.calendarBand { display: contents; }
+.calendarBand + .calendarBand .weekdays { display: none; }
+.calendar svg { display: block; width: 100%; min-width: 0; }
 .calendar text { fill: var(--muted); font-size: 10px; font-family: inherit; }
 .calendar rect:hover { stroke: var(--deep-blue); stroke-width: 1.3px; }
-.calendarMeta { margin-top: 4px; font-size: 13px; color: var(--secondary); font-variant-numeric: tabular-nums; }
+.calendarMeta { margin-top: 8px; font-size: 13px; color: var(--secondary); font-variant-numeric: tabular-nums; }
 
-.work { margin-top: 35px; scroll-margin-top: 24px; }
-.workList { list-style: none; padding: 0; margin: 8px 0 0; }
+.work { margin-top: 44px; scroll-margin-top: 24px; }
+.workList { list-style: none; padding: 0; margin: 12px 0 0; }
 .workLink { display: flex; gap: 14px; padding: 10px 0; width: fit-content; align-items: center; }
 .workMark { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 9px; overflow: hidden; }
 .workMark img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -71,16 +72,18 @@
 .workSummary { color: var(--secondary); line-height: 1.55; font-size: 14px; }
 
 @media (max-width: 560px) {
-  .main { width: calc(100% - 40px); padding-bottom: 36px; }
-  .portrait { width: 82px; height: 82px; }
+  .main { padding-bottom: 40px; }
+  .portrait { width: 90px; height: 90px; margin-bottom: 16px; }
   .fullName { font-size: 13px; }
-  .bio { margin-top: 18px; }
-  .links { margin-top: 10px; }
+  .bio { margin-top: 14px; font-size: 14px; line-height: 1.7; }
+  .links { margin-top: 20px; }
   .links a { min-height: 44px; }
-  .activity { margin-top: 25px; }
-  .calendar text { font-size: 13px; }
+  .activity { margin-top: 30px; }
+  .calendar { grid-template-columns: minmax(0, 1fr); row-gap: 14px; margin-top: 16px; }
+  .calendarBand { display: grid; grid-template-columns: 28fr var(--band-width); }
+  .calendarBand + .calendarBand .weekdays { display: block; }
   .calendarMeta { font-size: 12px; }
-  .work { margin-top: 28px; }
+  .work { margin-top: 34px; }
   .workLink { gap: 12px; padding-block: 8px; }
   .workMark { flex-basis: 38px; width: 38px; height: 38px; }
 }
