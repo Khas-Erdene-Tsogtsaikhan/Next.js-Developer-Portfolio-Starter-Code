@@ -12,7 +12,6 @@ export default function ProjectDetail({ project }) {
         <title>{`${project.title} — Khas-Erdene Tsogtsaikhan`}</title>
         <meta name="description" content={project.description} />
         <link rel="canonical" href={`https://khaserdene.com/projects/${project.slug}`} />
-        <link rel="icon" href="/favicon.svg" />
       </Head>
       <div className={styles.container}>
         <header className={styles.nav}><Link href="/#work"><ArrowLeft size={14} aria-hidden="true" />Back to work</Link><Link href="/">khas-erdene.</Link></header>

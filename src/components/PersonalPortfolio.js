@@ -20,14 +20,13 @@ export default function PersonalPortfolio() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://khaserdene.com" />
         <link rel="canonical" href="https://khaserdene.com" />
-        <link rel="icon" href="/favicon.svg" />
       </Head>
       <a className={styles.skipLink} href="#work">Skip to selected work</a>
       <main className={styles.main}>
         <header className={styles.hero}>
           <Image src="/images/profile/khas-github.png" alt={data.name} width={96} height={96} className={styles.portrait} priority />
           <h1>khas-erdene.</h1>
-          <p className={styles.fullName}>Tsogtsaikhan <span>·</span> Berkeley, California</p>
+          <p className={styles.fullName}>SF Bay Area <span>·</span> founder, AI researcher</p>
           <p className={styles.bio}>
             I study EECS at Berkeley. As CTO at <Link href="/projects/avel-aero">Avel</Link>, I build AI agents for private aviation.
             {' '}Previously, I founded <Link href="/projects/nutriomn">NutrioMN</Link> and researched AI infrastructure at <Link href="/projects/skypilot-riselab">NVIDIA</Link>.
