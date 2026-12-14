@@ -61,7 +61,8 @@ export default function PersonalPortfolio({ activity }) {
                     )}
                   </span>
                   <span className={styles.workText}>
-                    <span className={styles.workTitle}>{project.shortTitle || project.title}</span>
+                    <span className={styles.workTitle}>{project.shortTitle || project.title}</span>{' '}
+                    <span className={styles.workDot} aria-hidden="true"> · </span>
                     <span className={styles.workSummary}>{project.homeSummary}</span>
                   </span>
                 </Link>

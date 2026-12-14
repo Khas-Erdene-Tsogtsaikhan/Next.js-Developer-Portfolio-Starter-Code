@@ -18,7 +18,7 @@ export const resumePortfolio = {
     {
       slug: 'avel-aero', title: 'Avel Aero', role: 'Co-Founder & CTO', period: '2026 – Present',
       type: 'AI agents for private aviation', image: '/images/work/avel-aero.png', featured: true,
-      homeSummary: 'Software for charter quotes.',
+      homeSummary: 'software for charter quotes',
       proof: '$125K raised · Berkeley SkyDeck Batch 23, Pad-13',
       description: 'An LLM-agent orchestration platform for private aviation, combining durable execution, auditable state, and human approval gates to move charter inquiries toward decision-ready quotes.',
       impactBullets: [
@@ -36,7 +36,7 @@ export const resumePortfolio = {
     {
       slug: 'skypilot-riselab', title: 'AI infrastructure research', role: 'AI Infrastructure Researcher', period: 'Jun. – Nov. 2026',
       type: 'NVIDIA', shortTitle: 'NVIDIA', image: '/images/work/nvidia-eye.png', featured: true,
-      homeSummary: 'Distributed training and GPU orchestration.',
+      homeSummary: 'distributed training and GPU orchestration',
       proof: '2 merged SkyPilot security PRs · 10 targeted test cases',
       description: 'AI infrastructure research focused on distributed LLM training and multi-cloud GPU orchestration, with merged contributions to NVIDIA NeMo/AutoModel and SkyPilot.',
       impactBullets: [
@@ -53,7 +53,7 @@ export const resumePortfolio = {
     {
       slug: 'bair', title: 'LLM Tutors for All', role: 'Undergraduate Researcher', period: 'Aug. 2026 – Present',
       type: 'Berkeley Artificial Intelligence Research', shortTitle: 'BAIR', image: '/images/work/bair.png', featured: true,
-      homeSummary: 'Evaluating LLM tutors.',
+      homeSummary: 'evaluating LLM tutors',
       proof: 'Research with Edwin Vargas · Manuscript in preparation',
       description: 'Undergraduate research at Berkeley Artificial Intelligence Research (BAIR) on LLM tutoring quality, model reliability, and pedagogical behavior.',
       impactBullets: [
@@ -88,7 +88,7 @@ export const resumePortfolio = {
     {
       slug: 'primitivebench', title: 'PrimitiveBench', role: 'Co-Founder & AI Infrastructure Engineer', period: 'May 2026 – Present',
       type: 'LLM evaluation infrastructure', icon: 'chart', featured: true,
-      homeSummary: 'Regression tests for LLMs.',
+      homeSummary: 'regression tests for LLMs',
       proof: '75+ golden tests · 2 B2B customers · $5K MRR',
       description: 'A vendor-neutral LLM evaluation framework with versioned test suites, automated benchmark pipelines, and model-quality reporting.',
       impactBullets: [

@@ -2,11 +2,11 @@ import { useState } from 'react'
 import styles from '@/styles/Personal.module.css'
 
 const colors = {
-  NONE: '#efeeeb',
-  FIRST_QUARTILE: '#ead4bc',
-  SECOND_QUARTILE: '#d4a17b',
-  THIRD_QUARTILE: '#b67650',
-  FOURTH_QUARTILE: '#894c36',
+  NONE: '#e4eff8',
+  FIRST_QUARTILE: '#b1d0ed',
+  SECOND_QUARTILE: '#7faddd',
+  THIRD_QUARTILE: '#4488c8',
+  FOURTH_QUARTILE: '#0e56a2',
 }
 const dayMs = 86400000
 const pitch = 12
