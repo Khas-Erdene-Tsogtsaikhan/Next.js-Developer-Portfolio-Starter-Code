@@ -2,11 +2,11 @@ import { useState } from 'react'
 import styles from '@/styles/Personal.module.css'
 
 const colors = {
-  NONE: '#e4eff8',
-  FIRST_QUARTILE: '#b1d0ed',
-  SECOND_QUARTILE: '#7faddd',
-  THIRD_QUARTILE: '#4488c8',
-  FOURTH_QUARTILE: '#0e56a2',
+  NONE: '#efeeeb',
+  FIRST_QUARTILE: '#ead4bc',
+  SECOND_QUARTILE: '#d4a17b',
+  THIRD_QUARTILE: '#b67650',
+  FOURTH_QUARTILE: '#894c36',
 }
 const dayMs = 86400000
 const pitch = 12
@@ -38,7 +38,7 @@ export default function GitHubCalendar({ activity }) {
     <section className={styles.activity} aria-labelledby="github-heading">
       <h2 className={styles.activityHeading} id="github-heading"><a href={activity.source}>my year on github</a></h2>
       <div className={styles.calendar} role="img"
-        aria-label={`${total} GitHub contributions in ${activity.year}, January 1 through ${formatDate(activity.through)}. Darker blue indicates more contributions.`}
+        aria-label={`${total} GitHub contributions in ${activity.year}, January 1 through ${formatDate(activity.through)}. Darker cells indicate more contributions.`}
         style={{ '--first-band': `${bands[0].weeks * pitch}fr`, '--second-band': `${bands[1].weeks * pitch}fr` }}
         onMouseLeave={() => setHovered(null)}>
         {bands.map((band) => (

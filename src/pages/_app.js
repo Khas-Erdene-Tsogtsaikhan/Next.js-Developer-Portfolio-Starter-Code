@@ -10,7 +10,7 @@ const inter = Inter({
 
 export default function App({ Component, pageProps }) {
   return (
-    <div className={inter.variable}>
+    <div className={`${inter.variable} portfolioTheme`}>
       <Component {...pageProps} />
     </div>
   )

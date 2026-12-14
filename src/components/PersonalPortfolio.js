@@ -7,16 +7,17 @@ import GitHubCalendar from './GitHubCalendar'
 import styles from '@/styles/Personal.module.css'
 
 const selectedWork = data.projects.filter((project) => project.featured)
+const description = 'AI infra researcher, founder & cto at Avel and NutrioMN, with technical experience at NVIDIA, BAIR, and UC Berkeley. Part of SkyDeck Batch 23 and Jason Calacanis’ LAUNCH Cohort 13.'
 
 export default function PersonalPortfolio({ activity }) {
   return (
     <div className={styles.page}>
       <Head>
         <title>Khas-Erdene Tsogtsaikhan</title>
-        <meta name="description" content="Khas-Erdene studies EECS at Berkeley and builds AI agents for private aviation as CTO at Avel. He founded NutrioMN and researched AI infrastructure at NVIDIA." />
-        <meta name="theme-color" content="#fefefe" />
+        <meta name="description" content={description} />
+        <meta name="theme-color" content="#ffffff" />
         <meta property="og:title" content={data.name} />
-        <meta property="og:description" content="Software for private aviation, AI infrastructure, and LLM evaluation." />
+        <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://khaserdene.com" />
         <link rel="canonical" href="https://khaserdene.com" />
@@ -28,17 +29,17 @@ export default function PersonalPortfolio({ activity }) {
           <h1>khas-erdene.</h1>
           <p className={styles.fullName}>sf bay area <span>·</span> founder <span>·</span> ai researcher</p>
           <p className={styles.bio}>
-            i study eecs at Berkeley. as CTO at <Link href="/projects/avel-aero">Avel</Link>, i build ai agents for private aviation.
-            {' '}previously, i founded <Link href="/projects/nutriomn">NutrioMN</Link> and researched ai infrastructure at <Link href="/projects/skypilot-riselab">NVIDIA</Link>.
+            AI infra researcher, founder &amp; cto at <Link href="/projects/avel-aero">Avel</Link> and <Link href="/projects/nutriomn">NutrioMN</Link>, with technical experience at <Link href="/projects/skypilot-riselab">NVIDIA</Link>, <Link href="/projects/bair">BAIR</Link>, and <a href="https://www.berkeley.edu/">UC Berkeley</a>.{' '}
+            <span className={styles.cohorts}>Part of <a href="https://skydeck.berkeley.edu/">SkyDeck Batch 23</a> and Jason Calacanis’ <a href="https://launch.co/">LAUNCH Cohort 13</a>.</span>
           </p>
           <nav className={styles.links} aria-label="Personal links">
-            <a href={data.resume}>resume</a>
+            <a href={data.resume}><span aria-hidden="true">📄</span>resume</a>
             <span aria-hidden="true"> · </span>
-            <a href={data.github}>github</a>
+            <a href={data.github}><span aria-hidden="true">💻</span>github</a>
             <span aria-hidden="true"> · </span>
-            <a href={data.linkedin}>linkedin</a>
+            <a href={data.linkedin}><span aria-hidden="true">💼</span>linkedin</a>
             <span aria-hidden="true"> · </span>
-            <a href={`mailto:${data.email}`}>email</a>
+            <a href={`mailto:${data.email}`}><span aria-hidden="true">✉️</span>email</a>
           </nav>
         </header>
 

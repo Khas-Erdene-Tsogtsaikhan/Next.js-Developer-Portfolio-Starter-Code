@@ -129,6 +129,19 @@ a {
   text-decoration: none;
 }
 
+.portfolioTheme {
+  --paper: #fff;
+  --ink: #26272b;
+  --copy: #50555b;
+  --quiet: #62666c;
+  --link: #405e72;
+  --focus: #4b6c80;
+  --hairline: #e5e4e1;
+  --wash: #f4f3f1;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.portfolioTheme ::selection { background: #e5e9e8; color: var(--ink); }
+
 @media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;

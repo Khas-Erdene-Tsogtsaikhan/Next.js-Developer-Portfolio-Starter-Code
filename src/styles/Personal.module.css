@@ -1,54 +1,43 @@
 .page {
-  --paper: #fefefe;
-  --ink: #101e2e;
-  --secondary: #2f3a45;
-  --muted: #495a6d;
-  --link: #164f9c;
-  --deep-blue: #103d74;
   min-height: 100vh;
   background: var(--paper);
   color: var(--ink);
-  font: 400 16px/1.6 var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   color-scheme: light;
 }
-.page ::selection { background: #d6e7f7; }
-.page :is(a, [tabindex]):focus-visible { outline: 2px solid var(--deep-blue); outline-offset: 5px; border-radius: 3px; }
+.page :is(a, [tabindex]):focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 3px; }
 .main { width: min(680px, 88%); margin-inline: auto; padding-bottom: 56px; }
 .skipLink { position: fixed; top: -70px; left: 16px; z-index: 1; padding: 7px 12px; background: var(--paper); }
 .skipLink:focus { top: 10px; }
 
 .hero { text-align: center; padding-top: clamp(36px, 6vw, 50px); }
 .portrait { margin: 0 auto 18px; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; }
-.hero h1 { font-weight: 500; font-size: clamp(35px, 5vw, 43px); line-height: 1.2; letter-spacing: -.042em; }
-.fullName { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.hero h1 { font-weight: 500; font-size: clamp(35px, 5vw, 44px); line-height: 1.2; letter-spacing: -.04em; }
+.fullName { color: var(--quiet); font-size: 14px; margin-top: 4px; }
 .fullName span { margin-inline: 2px; }
-.bio { max-width: 600px; margin: 16px auto 0; font-size: 15px; line-height: 1.7; letter-spacing: -.013em; text-wrap: pretty; }
-.bio a { white-space: nowrap; }
-.bio a, .links a {
-  color: var(--link);
-  text-underline-offset: .27em;
-  text-decoration-line: underline;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 1px;
-  transition: color 140ms ease, text-decoration-color 140ms ease;
-}
-.page :is(.bio, .links) a:is(:hover, :focus-visible) { color: var(--deep-blue); text-decoration-color: currentColor; }
-.links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: clamp(7px, 1.4vw, 12px); margin-top: 28px; }
-.links span { color: var(--muted); }
-.links a { display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; }
+.bio { max-width: 600px; margin: 16px auto 0; font-size: 14px; line-height: 1.8; color: var(--copy); text-wrap: pretty; }
+.bio a { color: var(--link); white-space: nowrap; }
+.bio a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.cohorts { display: block; }
+.links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: clamp(4px, 1.2vw, 12px); margin-top: 28px; }
+.links > span { color: var(--quiet); font-size: 12px; }
+.links a { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; font-size: 14px; color: var(--ink); text-decoration: none; }
+.links a span { font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif; font-size: 13px; line-height: 1; }
+.links a:is(:hover, :focus-visible) { color: var(--link); }
 
 .activity { margin-top: 44px; text-align: center; }
-.activityHeading, .work > h2 { font-size: 18px; line-height: 1.4; font-weight: 500; letter-spacing: -.035em; }
+.activityHeading, .work > h2 { font-size: 17px; line-height: 1.5; font-weight: 500; letter-spacing: -.025em; }
 .activityHeading a { color: inherit; }
-.activityHeading a:hover { color: var(--deep-blue); }
+.activityHeading a:hover { color: var(--link); }
 .calendar { display: grid; grid-template-columns: 28fr var(--first-band) var(--second-band); margin-top: 18px; text-align: left; }
 .calendarBand { display: contents; }
 .calendarBand + .calendarBand .weekdays { display: none; }
 .calendar svg { display: block; width: 100%; min-width: 0; }
-.calendar text { fill: var(--muted); font-size: 10px; font-family: inherit; }
-.calendar rect:hover { stroke: var(--deep-blue); stroke-width: 1.3px; }
-.calendarMeta { margin-top: 8px; font-size: 13px; color: var(--secondary); font-variant-numeric: tabular-nums; }
+.calendar text { fill: var(--quiet); font-size: 10px; font-family: inherit; }
+.calendar rect:hover { stroke: var(--ink); stroke-width: 1.3px; }
+.calendarMeta { margin-top: 8px; font-size: 13px; color: var(--quiet); font-variant-numeric: tabular-nums; }
 
 .work { margin-top: 44px; scroll-margin-top: 24px; }
 .workList { list-style: none; padding: 0; margin: 12px 0 0; }
@@ -68,8 +57,8 @@
   text-underline-offset: .2em;
   transition: color 140ms ease, text-decoration-color 140ms ease;
 }
-.workLink:is(:hover, :focus-visible) .workTitle { text-decoration-color: var(--link); color: var(--deep-blue); }
-.workSummary { color: var(--secondary); line-height: 1.55; font-size: 14px; }
+.workLink:is(:hover, :focus-visible) .workTitle { text-decoration-color: currentColor; color: var(--link); }
+.workSummary { color: var(--copy); line-height: 1.6; font-size: 14px; }
 
 @media (max-width: 560px) {
   .main { padding-bottom: 40px; }
@@ -86,6 +75,10 @@
   .work { margin-top: 34px; }
   .workLink { gap: 12px; padding-block: 8px; }
   .workMark { flex-basis: 38px; width: 38px; height: 38px; }
+}
+@media (max-width: 360px) {
+  .links { column-gap: 3px; }
+  .links a { gap: 3px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before, .page *::after { transition: none !important; }
